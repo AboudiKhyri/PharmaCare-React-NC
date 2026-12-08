@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#585c5f",
+                        "on-surface-variant": "#414754",
+                        "on-error": "#ffffff",
+                        "outline": "#717786",
+                        "on-background": "#151c22",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#434847",
+                        "inverse-primary": "#adc7ff",
+                        "surface-container-highest": "#dce3ec",
+                        "on-tertiary-fixed": "#181c1e",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#c4c7ca",
+                        "surface-dim": "#d4dbe3",
+                        "inverse-surface": "#2a3138",
+                        "on-secondary-container": "#5f6363",
+                        "surface-container-high": "#e2e9f1",
+                        "tertiary-container": "#717578",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#dde0df",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#004493",
+                        "background": "#f6f9ff",
+                        "primary": "#0059bb",
+                        "secondary-fixed-dim": "#c4c7c6",
+                        "surface": "#f6f9ff",
+                        "primary-fixed": "#d8e2ff",
+                        "tertiary-fixed": "#e0e3e6",
+                        "on-surface": "#151c22",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#005bc0",
+                        "surface-variant": "#dce3ec",
+                        "primary-fixed-dim": "#adc7ff",
+                        "on-tertiary-fixed-variant": "#43474a",
+                        "surface-container": "#e8eef7",
+                        "on-tertiary-container": "#fbfdff",
+                        "surface-container-low": "#eef4fd",
+                        "secondary": "#5b5f5f",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#ebf1fa",
+                        "on-primary-fixed": "#001a41",
+                        "surface-bright": "#f6f9ff",
+                        "outline-variant": "#c1c6d7",
+                        "secondary-fixed": "#e0e3e2",
+                        "primary-container": "#0070ea",
+                        "on-secondary-fixed": "#181c1c",
+                        "on-primary-container": "#fefcff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack_lg": "24px",
+                        "header_height": "72px",
+                        "container_padding": "32px",
+                        "stack_md": "16px",
+                        "sidebar_width": "260px",
+                        "grid_gutter": "24px",
+                        "stack_sm": "8px"
+                    },
+                    "fontFamily": {
+                        "data-mono": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h2": ["Inter"]
+                    },
+                    "fontSize": {
+                        "data-mono": ["14px", {"lineHeight": "1", "letterSpacing": "0", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "h1": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "h2": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 h-16 bg-white/70 backdrop-blur-lg border-b border-white/40 shadow-sm flex flex-row-reverse justify-between items-center px-6 mr-[260px] w-[calc(100%-260px)] z-50">
+<div class="flex items-center gap-4">
+<h1 class="text-xl font-black text-blue-600 font-h1">نظام إدارة الصيدلية</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center bg-white border border-outline-variant rounded-lg px-3 py-1.5 w-64">
+<span class="material-symbols-outlined text-on-surface-variant text-xl">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full text-right" placeholder="البحث عن الأدوية أو التقارير..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-600 hover:text-blue-500 transition-opacity">notifications</button>
+<button class="material-symbols-outlined text-slate-600 hover:text-blue-500 transition-opacity">settings</button>
+<img alt="صورة المستخدم" class="w-8 h-8 rounded-full border-2 border-primary-fixed object-cover" data-alt="Professional pharmacist portrait in clinic setting, clean medical attire, soft natural window lighting, confident and friendly expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzJk6YVyPjF3N8pArZQSAxrW9IyrbfPS3GrWWdz8xqK2Y5IAsG-mQDRzU167dtOMqEOwt3TzyC4WaItJIVV9li9BfNec5txSV0eCPvx4tqK231ZzoxkeSUXReB12GMenyKRiucyOmeUuit82fUwiXivowR2MRoTNt8shmpyAr-uRvvqpGrioU-xwV8K6qUR-PIzp5ZIsJVwrXJP4po1-TuusmBuUoXy5nmyctLhpyoKkRAVkcAvgwYbML_tshZcwJW2faCytZDkQ"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Right Side) -->
+<nav class="fixed right-0 top-0 h-full w-[260px] bg-white/80 backdrop-blur-xl border-l border-white/40 shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col py-6 z-50">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<div class="text-xl font-bold text-blue-600">صيدلية الشفاء</div>
+<div class="text-xs text-slate-500">إدارة النظام</div>
+</div>
+</div>
+<div class="flex flex-col space-y-1 px-2">
+<a class="flex items-center gap-3 py-3 px-4 text-slate-500 hover:bg-slate-100/50 transition-colors rounded-xl active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">لوحة التحكم</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 text-slate-500 hover:bg-slate-100/50 transition-colors rounded-xl active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">point_of_sale</span>
+<span class="font-body-md">نقطة البيع</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 text-slate-500 hover:bg-slate-100/50 transition-colors rounded-xl active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-md">المخزون</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 text-slate-500 hover:bg-slate-100/50 transition-colors rounded-xl active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">assignment_return</span>
+<span class="font-body-md">المرتجعات</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 text-slate-500 hover:bg-slate-100/50 transition-colors rounded-xl active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-body-md">الموردين</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 text-slate-500 hover:bg-slate-100/50 transition-colors rounded-xl active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-body-md">الحسابات</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 text-slate-500 hover:bg-slate-100/50 transition-colors rounded-xl active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span class="font-body-md">الموظفين</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 text-blue-600 font-bold border-r-4 border-blue-600 bg-blue-50/50 transition-colors rounded-l-xl active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assessment</span>
+<span class="font-body-md">التقارير</span>
+</a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="mr-[260px] pt-24 px-8 pb-12">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-display font-display text-on-background mb-2">نظرة تشغيلية</h2>
+<p class="text-body-lg text-tertiary">متابعة أداء الصيدلية والتحليلات المالية والتشغيلية في الوقت الفعلي.</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-white px-4 py-2 rounded-lg border border-outline-variant flex items-center gap-2 hover:bg-surface-container transition-colors shadow-sm">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-body-md">آخر 30 يوم</span>
+</button>
+<button class="bg-primary text-white px-6 py-2 rounded-lg flex items-center gap-2 hover:bg-primary-container transition-colors shadow-lg active:scale-95">
+<span class="material-symbols-outlined">download</span>
+<span class="text-body-md">تصدير التقرير</span>
+</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Key Metric: Revenue -->
+<div class="col-span-12 md:col-span-4 glass-card p-6 rounded-xl flex flex-col justify-between h-[180px]">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">payments</span>
+</div>
+<span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-xs font-bold flex items-center gap-1">
+                        +12.5% <span class="material-symbols-outlined text-sm">trending_up</span>
+</span>
+</div>
+<div>
+<div class="text-body-sm text-tertiary">صافي الربح</div>
+<div class="text-h1 font-black text-on-background">45,280.00 ر.س</div>
+</div>
+</div>
+<!-- Key Metric: Sales -->
+<div class="col-span-12 md:col-span-4 glass-card p-6 rounded-xl flex flex-col justify-between h-[180px]">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">shopping_cart</span>
+</div>
+<span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-xs font-bold flex items-center gap-1">
+                        +8.2% <span class="material-symbols-outlined text-sm">trending_up</span>
+</span>
+</div>
+<div>
+<div class="text-body-sm text-tertiary">عدد المبيعات</div>
+<div class="text-h1 font-black text-on-background">1,240 عملية</div>
+</div>
+</div>
+<!-- Key Metric: Average Ticket -->
+<div class="col-span-12 md:col-span-4 glass-card p-6 rounded-xl flex flex-col justify-between h-[180px]">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">analytics</span>
+</div>
+<span class="bg-red-100 text-red-700 px-2 py-1 rounded text-xs font-bold flex items-center gap-1">
+                        -2.4% <span class="material-symbols-outlined text-sm">trending_down</span>
+</span>
+</div>
+<div>
+<div class="text-body-sm text-tertiary">متوسط الفاتورة</div>
+<div class="text-h1 font-black text-on-background">36.50 ر.س</div>
+</div>
+</div>
+<!-- Inventory Analytics (Large Card) -->
+<div class="col-span-12 md:col-span-8 glass-card p-6 rounded-xl">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-h2 font-h2">أداء المخزون والأصناف</h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold">الأكثر مبيعاً</span>
+<span class="px-3 py-1 bg-surface-container text-tertiary rounded-full text-xs">منتهي الصلاحية</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 bg-white/50 p-4 rounded-lg hover:bg-white transition-colors border border-transparent hover:border-outline-variant">
+<div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center font-bold text-slate-400">P1</div>
+<div class="flex-1">
+<div class="text-body-md font-bold">بانادول إكسترا - 500 ملغ</div>
+<div class="text-body-sm text-tertiary">المخزون الحالي: 420 علبة</div>
+</div>
+<div class="text-left">
+<div class="text-body-md font-bold text-primary">12,450 ر.س</div>
+<div class="text-body-sm text-emerald-600">320 مبيعات</div>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white/50 p-4 rounded-lg hover:bg-white transition-colors border border-transparent hover:border-outline-variant">
+<div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center font-bold text-slate-400">P2</div>
+<div class="flex-1">
+<div class="text-body-md font-bold">أوجمنتين مضاد حيوي - 1جم</div>
+<div class="text-body-sm text-tertiary">المخزون الحالي: 85 علبة</div>
+</div>
+<div class="text-left">
+<div class="text-body-md font-bold text-primary">8,120 ر.س</div>
+<div class="text-body-sm text-emerald-600">145 مبيعات</div>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white/50 p-4 rounded-lg hover:bg-white transition-colors border border-transparent hover:border-outline-variant">
+<div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center font-bold text-slate-400">P3</div>
+<div class="flex-1">
+<div class="text-body-md font-bold">نكسيوم 40 ملغ</div>
+<div class="text-body-sm text-tertiary">المخزون الحالي: 12 علبة (منخفض)</div>
+</div>
+<div class="text-left">
+<div class="text-body-md font-bold text-primary">5,340 ر.س</div>
+<div class="text-body-sm text-emerald-600">92 مبيعات</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Alerts & Quick Actions (Side Card) -->
+<div class="col-span-12 md:col-span-4 glass-card p-6 rounded-xl flex flex-col h-full">
+<h3 class="text-h2 font-h2 mb-6">تنبيهات عاجلة</h3>
+<div class="flex-1 space-y-4">
+<div class="p-4 bg-error-container/40 rounded-lg border-r-4 border-error flex items-start gap-3">
+<span class="material-symbols-outlined text-error mt-0.5">warning</span>
+<div>
+<div class="text-body-md font-bold text-on-error-container">نقص في المخزون</div>
+<div class="text-body-sm text-on-error-container">هناك 12 صنفاً وصلت للحد الأدنى من المخزون.</div>
+</div>
+</div>
+<div class="p-4 bg-secondary-container/40 rounded-lg border-r-4 border-secondary flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">hourglass_empty</span>
+<div>
+<div class="text-body-md font-bold text-on-secondary-container">أدوية قاربت على الانتهاء</div>
+<div class="text-body-sm text-on-secondary-container">5 أصناف ستنتهي صلاحيتها خلال 30 يوماً.</div>
+</div>
+</div>
+</div>
+<div class="mt-6">
+<button class="w-full py-3 bg-white border border-primary text-primary font-bold rounded-lg hover:bg-blue-50 transition-colors">عرض كافة التنبيهات</button>
+</div>
+</div>
+<!-- Recent Transactions Table -->
+<div class="col-span-12 glass-card rounded-xl overflow-hidden">
+<div class="p-6 border-b border-slate-200/40 flex justify-between items-center bg-white/30">
+<h3 class="text-h2 font-h2">آخر العمليات</h3>
+<button class="text-primary font-bold flex items-center gap-1 text-body-md">عرض الكل <span class="material-symbols-outlined text-lg">chevron_left</span></button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-right">
+<thead>
+<tr class="bg-surface-container/50 text-tertiary">
+<th class="px-6 py-4 text-label-caps font-bold">رقم العملية</th>
+<th class="px-6 py-4 text-label-caps font-bold">الوقت والتاريخ</th>
+<th class="px-6 py-4 text-label-caps font-bold">الصيدلي</th>
+<th class="px-6 py-4 text-label-caps font-bold">نوع الدفع</th>
+<th class="px-6 py-4 text-label-caps font-bold">القيمة</th>
+<th class="px-6 py-4 text-label-caps font-bold">الحالة</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200/40">
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4 font-data-mono">#INV-98234</td>
+<td class="px-6 py-4 text-body-sm">اليوم، 10:45 ص</td>
+<td class="px-6 py-4 text-body-sm">أحمد العلي</td>
+<td class="px-6 py-4 text-body-sm">مدى / بطاقة</td>
+<td class="px-6 py-4 font-bold">145.00 ر.س</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-emerald-100 text-emerald-700 text-xs rounded-full font-bold">مكتمل</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4 font-data-mono">#INV-98235</td>
+<td class="px-6 py-4 text-body-sm">اليوم، 09:12 ص</td>
+<td class="px-6 py-4 text-body-sm">سارة محمود</td>
+<td class="px-6 py-4 text-body-sm">نقدي</td>
+<td class="px-6 py-4 font-bold">82.30 ر.س</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-emerald-100 text-emerald-700 text-xs rounded-full font-bold">مكتمل</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4 font-data-mono">#INV-98236</td>
+<td class="px-6 py-4 text-body-sm">أمس، 11:30 م</td>
+<td class="px-6 py-4 text-body-sm">أحمد العلي</td>
+<td class="px-6 py-4 text-body-sm">تأمين صحي</td>
+<td class="px-6 py-4 font-bold">420.00 ر.س</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full font-bold">قيد المراجعة</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</body></html>

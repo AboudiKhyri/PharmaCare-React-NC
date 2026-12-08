@@ -1,0 +1,4 @@
+cmd.exe /c "cd react-suppliers && npm.cmd run dev"
+
+then 
+http://localhost:5173/

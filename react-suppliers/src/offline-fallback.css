@@ -1,0 +1,48 @@
+/* =========================================================================
+   Dual-Mode Local Offline Icon Fallback Stylesheet
+   Tailwind CSS is locally compiled at build time (zero runtime CDN).
+   When html.offline-icons is active (offline, Google Fonts unreachable, or
+   manual toggle in Settings), Material Symbols spans render crisp local SVG
+   alpha masks via --offline-icon-url without mutating React's TextNode children.
+   ========================================================================= */
+
+html.offline-icons .material-symbols-outlined[data-offline-ready="true"] {
+  font-family: system-ui, -apple-system, sans-serif !important;
+  display: inline-block !important;
+  width: 1.15em;
+  height: 1.15em;
+  min-width: 1.15em;
+  min-height: 1.15em;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+  flex-shrink: 0;
+  line-height: 1;
+  user-select: none;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Preserve absolute/fixed positioning for icons inside search inputs while positioning inline icons relative */
+html.offline-icons .material-symbols-outlined[data-offline-ready="true"]:not(.absolute):not(.fixed) {
+  position: relative;
+}
+
+html.offline-icons .material-symbols-outlined[data-offline-ready="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--offline-icon-url) no-repeat center / contain;
+  mask: var(--offline-icon-url) no-repeat center / contain;
+}
+
+/* Prevent ugly raw ligature text flash before RAF scan stamps data-offline-ready */
+html.offline-icons .material-symbols-outlined:not([data-offline-ready="true"]) {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+  -webkit-text-fill-color: transparent !important;
+}
