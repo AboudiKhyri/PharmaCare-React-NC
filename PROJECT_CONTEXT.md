@@ -63,7 +63,6 @@ d:\Anti_Work\PharmaCare React NC\
 │   ├── vite.config.js                                # Rollup manualChunks config splitting vendor-react
 │   ├── verify_performance_and_api.mjs                # Automated 16-suite forensic, security, REST-mock & benchmark test suite
 │   ├── README.md                                     # Original setup notes & VITE_USE_API overview
-│   ├── _8/                                           # Static HTML/PNG design reference archive (unused at runtime)
 │   ├── dist/                                         # Production build output (13 optimized assets, 44.78 kB CSS / 8.66 kB gzip)
 │   └── src/                                          # Active application source code (25 files)
 │       ├── main.jsx                                  # Entry bootstrap: imports CSS, calls initOfflineFallback(), wraps <App /> in <ErrorBoundary>
